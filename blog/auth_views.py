@@ -27,6 +27,9 @@ def register(request):
     )
 
     return Response(
-        {"message": "User created successfully"},
+        {
+            "message": "User created successfully",
+            "user_id": user.id
+        },
         status=status.HTTP_201_CREATED
     )
