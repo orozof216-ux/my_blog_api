@@ -1,38 +1,103 @@
-# Blog API (Django REST Framework)
+# Blog API
 
-## 📌 Описание проекта
-Простой REST API для блога с постами и комментариями.  
-Реализована авторизация через JWT и документация Swagger.
+## Описание
+
+REST API для простого блога, разработанный на Django и Django REST Framework.
+
+Функционал:
+- регистрация пользователей
+- JWT авторизация
+- создание и просмотр постов
+- комментарии к постам
+- права доступа (только автор может редактировать и удалять свои записи)
+- Swagger документация
 
 ---
 
-## 🚀 Как запустить проект
+## Технологии
 
-### 1. Клонировать проект
-git clone <your-repo-url>
+- Python
+- Django
+- Django REST Framework
+- SimpleJWT
+- drf-spectacular
+- SQLite
 
-### 2. Перейти в папку проекта
-cd my_blog_api
+---
 
-### 3. Установить зависимости
-pip install django djangorestframework djangorestframework-simplejwt drf-spectacular
+## Установка и запуск
 
-### 4. Сделать миграции
+### Клонировать проект
+git clone <repo-url>
+cd <project-folder>
+
+### Создать виртуальное окружение
+python -m venv venv
+source venv/bin/activate  # Linux / Mac
+venv\Scripts\activate     # Windows
+
+### Установить зависимости
+pip install -r requirements.txt
+
+### Применить миграции
 python manage.py makemigrations
 python manage.py migrate
 
-### 5. Запустить сервер
+### Создать суперпользователя
+python manage.py createsuperuser
+
+### Запустить сервер
 python manage.py runserver
 
 ---
 
-## 🔐 Авторизация (JWT)
+## JWT авторизация
 
 ### Получить токен
 POST /api/v1/token/
 
-```json
 {
-  "username": "your_username",
-  "password": "your_password"
+  "username": "username",
+  "password": "password"
 }
+
+### Обновить токен
+POST /api/v1/token/refresh/
+
+---
+
+## Эндпоинты
+
+### Посты
+GET /api/v1/posts/
+POST /api/v1/posts/
+GET /api/v1/posts/{id}/
+PUT /api/v1/posts/{id}/
+DELETE /api/v1/posts/{id}/
+
+### Комментарии
+GET /api/v1/posts/{id}/comments/
+POST /api/v1/posts/{id}/comments/
+PUT /api/v1/comments/{id}/
+DELETE /api/v1/comments/{id}/
+
+### Регистрация
+POST /api/v1/register/
+
+---
+
+## Документация
+
+Swagger:
+GET /api/docs/
+
+Schema:
+GET /api/schema/
+
+---
+
+## Права доступа
+
+- Гости могут только читать опубликованные посты
+- Только автор может редактировать и удалять свои посты и комментарии
+- Создание постов и комментариев только для авторизованных пользователей
